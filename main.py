@@ -1,5 +1,6 @@
 import random
 
+#region classes
 class Dice:
     def __init__(self):
         self.last_roll = 0
@@ -7,7 +8,6 @@ class Dice:
 
     def roll(self):
         self.last_roll = random.randint(1, 6)
-
 
 class Player:
     def __init__(self, number, name):
@@ -76,11 +76,14 @@ class Player:
             if self.fullPlay():  # Şanslı atış
                 return True
         return self.fullPlay()  # Normal atış
+#endregion
 
-
+#region static methods
 def randomPlayer(name):
     return Player(random.randint(1, 6), name)
+#endregion
 
+#region main loop
 
 print("--- OYUN BAŞLIYOR ---")
 print("Şanslı kareyi giriniz: ")
@@ -113,3 +116,5 @@ while not game_over:
             break
 
 print("\nProgram kapanıyor...")
+
+#endregion
